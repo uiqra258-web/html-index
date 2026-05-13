@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IUB Portals | The Islamia University of Bahawalpur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            --secondary-gradient: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --border-glass: rgba(255, 255, 255, 0.1);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        body.loaded { opacity: 1; }
+
+        /* Header - Optimized */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(25px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-glass);
+            transition: all 0.2s ease;
+            will-change: transform;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .logo i { font-size: 2rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover { 
+            color: #fff; 
+            background: var(--glass-bg); 
+            transform: translateY(-1px); 
+        }
+
+        .search-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 0.4rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .search-container:hover { border-color: var(--secondary-gradient); }
+
+        .search-input {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            outline: none;
+            width: 180px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero - Optimized */
+        .hero {
+            margin-top: 80px;
+            padding: 5rem 1.5rem 3rem;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 50%, #e879f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(99, 102, 241, 0.5); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-glass);
+        }
+
+        .btn-outline:hover { background: var(--secondary-gradient); border-color: transparent; color: #0f172a; }
+
+        /* Portals - Optimized Grid */
+        .portals-container { max-width: 1400px; margin: 4rem auto; padding: 0 1.5rem; }
+
+        .section-header { text-align: center; margin-bottom: 3rem; }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .portal-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            height: 100%;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+            border-color: rgba(14, 165, 233, 0.3);
+        }
+
+        .portal-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+
+        .portal-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .portal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .portal-subtitle { color: var(--text-secondary); font-size: 0.95rem; }
+
+        .portal-links { display: flex; flex-direction: column; gap: 0.75rem; }
+
+        .portal-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .portal-link:hover {
+            background: var(--secondary-gradient);
+            color: #0f172a;
+            transform: translateX(6px);
+        }
+
+        /* Downloads - Optimized */
+        .downloads-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 3rem 1.5rem;
+            margin: 4rem 1.5rem;
+            text-align: center;
+        }
+
+        .downloads-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .downloads-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .download-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .download-card:hover { transform: translateY(-8px); }
+
+        .download-icon { 
+            font-size: 3.5rem; 
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .download-title { 
+            font-size: 1.4rem; 
+            font-weight: 700; 
+            margin-bottom: 0.75rem; 
+        }
+
+        .download-desc { 
+            color: var(--text-secondary); 
+            margin-bottom: 1.5rem; 
+            line-height: 1.6;
+        }
+
+        .play-store-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #00d4ff, #0ea5e9);
+            color: #0f172a;
+            padding: 1rem 2rem;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .play-store-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.5);
+        }
+
+        /* Stats - Optimized */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 1.5rem;
+            padding: 2rem 1.5rem;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-glass);
+        }
+
+        .stat-item { text-align: center; padding: 1.5rem; }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label { color: var(--text-secondary); font-size: 1rem; font-weight: 500; }
+
+        /* Footer - Optimized */
+        .footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-glass);
+            padding: 4rem 1.5rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-section a:hover { color: var(--secondary-gradient); }
+
+        .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover { 
+            background: var(--secondary-gradient); 
+            color: #0f172a; 
+            transform: translateY(-2px); 
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .portals-grid { grid-template-columns: 1fr; }
+            .downloads-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Optimized Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--secondary-gradient); 
+            border-radius: 4px; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-university"></i>
+                IUB Portals
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#portals" class="nav-link">Portals</a></li>
+                <li><a href="#downloads" class="nav-link">App</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="search-container">
+                <i class="fas fa-search" style="color: var(--text-secondary); font-size: 0.9rem;"></i>
+                <input type="text" class="search-input" placeholder="Search portals...">
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <h1>The Islamia University of Bahawalpur</h1>
+        <p class="hero-subtitle">Official Portal System for Students, Faculty & Staff</p>
+        <div class="hero-buttons">
+            <a href="#portals" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Access Portals
+            </a>
+            <a href="#downloads" class="btn btn-outline">
+                <i class="fab fa-google-play"></i> Download App
+            </a>
+        </div>
+    </section>
+
+    <!-- Portals -->
+    <section id="portals" class="portals-container">
+        <div class="section-header">
+            <h2 class="section-title">Official Portals</h2>
+            <p class="section-desc">Secure access to all university services</p>
+        </div>
+        <div class="portals-grid">
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div>
+                        <h3 class="portal-title">Student Portal</h3>
+                        <p class="portal-subtitle">Courses, fees, results</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-key"></i> Forgot Password</a>
+                    <a href="#" class="portal-link"><i class="fas fa-file-invoice-dollar"></i> Fee Challan</a>
+                </div>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div>
+                        <h3 class="portal-title">Faculty</h3>
+                        <p class="portal-subtitle">Marks, attendance, courses</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-file-upload"></i> Upload Marks</a>
+                    <a href="#" class="portal-link"><i class="fas fa-calendar-check"></i> Time Table</a>
+                </div>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-cog"></i></div>
+                    <div>
+                        <h3 class="portal-title">Admin</h3>
+                        <p class="portal-subtitle">Management dashboard</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-users-cog"></i> Users</a>
+                    <a href="#" class="portal-link"><i class="fas fa-chart-bar"></i> Reports</a>
+                </div>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div>
+                        <h3 class="portal-title">LMS</h3>
+                        <p class="portal-subtitle">Online learning platform</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-video"></i> Classes</a>
+                    <a href="#" class="portal-link"><i class="fas fa-tasks"></i> Assignments</a>
+                </div>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div>
+                        <h3 class="portal-title">Examination</h3>
+                        <p class="portal-subtitle">Results & schedules</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-trophy"></i> Results</a>
+                    <a href="#" class="portal-link"><i class="fas fa-calendar-alt"></i> Date Sheet</a>
+                </div>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-header">
+                    <div class="portal-icon"><i class="fas fa-book-open"></i></div>
+                    <div>
+                        <h3 class="portal-title">Library</h3>
+                        <p class="portal-subtitle">Digital resources</p>
+                    </div>
+                </div>
+                <div class="portal-links">
+                    <a href="#" class="portal-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="#" class="portal-link"><i class="fas fa-search-book"></i> Search</a>
+                    <a href="#" class="portal-link"><i class="fas fa-download"></i> E-Books</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-grid">
+        <div class="stat-item">
+            <div class="stat-number">52K+</div>
+            <div class="stat-label">Students</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">2.5K+</div>
+            <div class="stat-label">Faculty</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">120+</div>
+            <div class="stat-label">Departments</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99.99%</div>
+            <div class="stat-label">Uptime</div>
+        </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" class="downloads-section">
+        <h2 class="downloads-title">📱 IUB Portals App</h2>
+        <p class="downloads-subtitle">Official app - All portals in one place</p>
+        <div class="downloads-grid">
+            <div class="download-card">
+                <div class="download-icon"><i class="fab fa-google-play"></i></div>
+                <h3 class="download-title">Official App</h3>
+                <p class="download-desc">By AdeebTechLab • Real-time notifications & results</p>
+                <a href="https://play.google.com/store/apps/details?id=com.AdeebTechLab.IUBportals" target="_blank" class="play-store-btn">
+                    <i class="fab fa-google-play"></i> Google Play
+                </a>
+            </div>
+            <div class="download-card">
+                <div class="download-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3 class="download-title">Key Features</h3>
+                <p class="download-desc">✅ Push notifications<br>✅ Fee status<br>✅ Exam results<br>✅ All portals</p>
+                <a href="https://play.google.com/store/apps/details?id=com.AdeebTechLab.IUBportals" target="_blank" class="play-store-btn">
+                    <i class="fas fa-download"></i> Install Now
+                </a>
+            </div>
+            <div class="download-card">
+                <div class="download-icon"><i class="fas fa-star"></i></div>
+                <h3 class="download-title">Trusted By</h3>
+                <p class="download-desc">• 10K+ downloads<br>• 4.2★ rating<br>• IUB official</p>
+                <a href="https://play.google.com/store/apps/details?id=com.AdeebTechLab.IUBportals" target="_blank" class="play-store-btn">
+                    <i class="fas fa-crown"></i> #1 App
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-university"></i> IUB Portals
+                </div>
+                <p>Official IUB portal system by IT Directorate</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="#"><i class="fas fa-globe"></i> IUB Website</a>
+                <a href="#"><i class="fas fa-graduation-cap"></i> Admissions</a>
+                <a href="#"><i class="fas fa-calendar"></i> Calendar</a>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <a href="#"><i class="fas fa-headset"></i> Help</a>
+                <a href="#"><i class="fas fa-clock"></i> 24/7</a>
+                <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> 03168877299</p>
+                <p><i class="fas fa-envelope"></i> portals@iub.edu.pk</p>
+                <p><i class="fas fa-map-marker-alt"></i> Bahawalpur</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 IUB. All Rights Reserved | IUB IT Directorate</p>
+        </div>
+    </footer>
+
+    <script>
+        // Critical CSS-in-JS for performance
+        class IUBPortals {
+            constructor() {
+                this.init();
+            }
+
+            init() {
+                this.smoothScroll();
+                this.search();
+                this.scrollEffects();
+                this.rippleEffects();
+                this.intersectionObserver();
+                document.body.classList.add('loaded');
+            }
+
+            smoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(link => {
+                    link.addEventListener('click', e => {
+                        e.preventDefault();
+                        const target = document.querySelector(link.getAttribute('href'));
+                        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                });
+            }
+
+            search() {
+                const input = document.querySelector('.search-input');
+                input.addEventListener('input', e => {
+                    const query = e.target.value.toLowerCase();
+                    document.querySelectorAll('.portal-card').forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(query) ? 'block' : 'none';
+                    });
+                });
+            }
+
+            scrollEffects() {
+                let ticking = false;
+                let lastScrollY = 0;
+
+                const update = () => {
+                    const scrollY = window.scrollY;
+                    const header = document.querySelector('.header');
+                    
+                    if (scrollY > 50) {
+                        header.style.background = 'rgba(15, 23, 42, 0.98)';
+                    } else {
+                        header.style.background = 'rgba(15, 23, 42, 0.95)';
+                    }
+
+                    lastScrollY = scrollY;
+                    ticking = false;
+                };
+
+                window.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        requestAnimationFrame(update);
+                        ticking = true;
+                    }
+                });
+            }
+
+            rippleEffects() {
+                document.querySelectorAll('.portal-link, .btn, .play-store-btn').forEach(el => {
+                    el.addEventListener('click', e => {
+                        if (el.href !== '#') return;
+                        
+                        const rect = el.getBoundingClientRect();
+                        const ripple = document.createElement('div');
+                        
+                        ripple.style.cssText = `
+                            position: absolute;
+                            border-radius: 50%;
+                            background: rgba(255,255,255,0.5);
+                            transform: scale(0);
+                            width: 40px;
+                            height: 40px;
+                            left: ${e.clientX - rect.left - 20}px;
+                            top: ${e.clientY - rect.top - 20}px;
+                            animation: ripple 0.5s ease-out;
+                            pointer-events: none;
+                        `;
+                        
+                        el.style.position = 'relative';
+                        el.style.overflow = 'hidden';
+                        el.appendChild(ripple);
+                        
+                        setTimeout(() => ripple.remove(), 500);
+                    });
+                });
+            }
+
+            intersectionObserver() {
+                const observer = new IntersectionObserver(entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.transform = 'translateY(0)';
+                            entry.target.style.opacity = '1';
+                        }
+                    });
+                }, { threshold: 0.1 });
+
+                document.querySelectorAll('.portal-card, .download-card').forEach(el => {
+                    el.style.transform = 'translateY(20px)';
+                    el.style.opacity = '0';
+                    el.style.transition = 'all 0.5s ease';
+                    observer.observe(el);
+                });
+            }
+        }
+
+        // Initialize when DOM loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => new IUBPortals());
+        } else {
+            new IUBPortals();
+        }
+    </script>
+</body>
+</html>
